@@ -50,7 +50,7 @@ jobs:
           test -d "$HOME/theos/sdks/iPhoneOS3.1.3.sdk"
 
       - name: Build and validate unsigned IPA
-        run: ./build_ipa.sh
+        run: sh ./build_ipa.sh
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4

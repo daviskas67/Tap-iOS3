@@ -1,0 +1,8 @@
+Package: com.daviskas.tap
+Name: Tap!
+Version: 1.0
+Architecture: iphoneos-arm
+Description: A tiny 30-second tap arcade game for iOS 3.
+Maintainer: daviskas
+Author: daviskas
+Section: Games

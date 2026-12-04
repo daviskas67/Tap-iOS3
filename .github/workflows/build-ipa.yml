@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -51,6 +51,23 @@ jobs:
 
       - name: Build and validate unsigned IPA
         run: sh ./build_ipa.sh
+
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v1.0
+          target_commitish: main
+          name: Tap! v1.0
+          body: |
+            First release of Tap!, a tiny reaction game for legacy 32-bit iOS devices.
+
+            - Minimum iOS version: 3.0
+            - Architectures: ARMv6 and ARMv7
+            - Unsigned IPA for compatible jailbroken devices
+          files: Tap.ipa
+          fail_on_unmatched_files: true
+          overwrite_files: true
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4

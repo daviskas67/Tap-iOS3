@@ -46,7 +46,7 @@ BIN="$APP/Tap"
 if command -v lipo >/dev/null 2>&1; then
     echo "Binary architectures:"
     lipo -info "$BIN"
-    lipo -verify_arch armv6 armv7 "$BIN"
+    lipo "$BIN" -verify_arch armv6 armv7
 fi
 if command -v plutil >/dev/null 2>&1; then
     MINIMUM_OS="$(plutil -extract MinimumOSVersion raw -o - "$APP/Info.plist")"

@@ -37,7 +37,7 @@ Run:
 
 ```sh
 export THEOS="$HOME/theos"
-./build_ipa.sh
+sh ./build_ipa.sh
 ```
 
 The output is `Tap.ipa`. The script checks the ZIP, app bundle, executable, `Info.plist`, minimum iOS version, and both requested CPU slices before reporting success.

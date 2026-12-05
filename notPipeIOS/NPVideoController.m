@@ -2,6 +2,13 @@
 #import "NPAPIClient.h"
 #import "NPHomeController.h"
 
+static NSString *NPVideoString(id value) {
+    if (value == nil || value == [NSNull null]) return nil;
+    if ([value isKindOfClass:[NSString class]]) return value;
+    if ([value respondsToSelector:@selector(stringValue)]) return [value stringValue];
+    return nil;
+}
+
 @implementation NPVideoController
 
 - (id)initWithVideo:(NSDictionary *)video {
@@ -215,19 +222,9 @@ static NSString *NPVideoString(id value) {
         [alert show]; [alert release]; return;
     }
     [_movieController release];
-    _movieController = [[MPMoviePlayerViewController alloc] initWithContentURL:[NSURL URLWithString:url]];
-    [self presentModalViewController:_movieController animated:YES];
-    [[_movieController moviePlayer] play];
-}
-
-- (void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
-    if (_movieController != nil && self.navigationController.topViewController != self) {
-        [[_movieController moviePlayer] stop];
-        [_movieController dismissModalViewControllerAnimated:NO];
-        [_movieController release];
-        _movieController = nil;
-    }
+    _movieController = [[MPMoviePlayerController alloc] initWithContentURL:[NSURL URLWithString:url]];
+    /* On iPhone OS 3.1 and earlier, play opens the native full-screen player. */
+    [_movieController play];
 }
 
 - (void)dealloc {

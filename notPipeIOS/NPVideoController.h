@@ -17,7 +17,7 @@
     BOOL _loading;
     NSString *_pendingQuality;
     NSString *_pendingCodec;
-    MPMoviePlayerViewController *_movieController;
+    MPMoviePlayerController *_movieController;
 }
 - (id)initWithVideo:(NSDictionary *)video;
 @end

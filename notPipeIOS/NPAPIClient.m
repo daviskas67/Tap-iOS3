@@ -415,8 +415,8 @@ static NSArray *NPArrayFromObject(id object, NSArray *keys) {
             else if ([quality isEqualToString:@"1080"]) path = [NSString stringWithFormat:@"/exp_hd?video_id=%@&fhd=1", NPEncode(videoID)];
             else path = [NSString stringWithFormat:@"/channel_fh264_getvideo?v=%@", NPEncode(videoID)];
             url = [self urlForBase:base path:path];
-            NSData *redirectData = [self dataFromURL:url method:@"GET" body:nil headers:nil timeout:60.0];
-            (void)redirectData;
+            /* yt2009 responds with an HTTP redirect to the actual media stream.
+               Let the media player follow it; do not download the movie into memory here. */
             return url;
         }
         if ([url hasPrefix:@"http://"] || [url hasPrefix:@"https://"]) return url;

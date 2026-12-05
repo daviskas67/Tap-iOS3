@@ -228,7 +228,7 @@ static NSString *NPVideoString(id value) {
 }
 
 - (void)dealloc {
-    if (_movieController != nil) [[_movieController moviePlayer] stop];
+    if (_movieController != nil) [_movieController stop];
     [_movieController release];
     [_video release]; [_detail release]; [_related release]; [_comments release];
     [_tableView release]; [_headerView release]; [_titleLabel release]; [_metaLabel release];
